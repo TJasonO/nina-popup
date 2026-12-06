@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nina's Pop-Up Prep</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@500;700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<script>
+/* ======== SETUP: paste your three "Publish to web" CSV links here (see SETUP.md) ======== */
+const CONFIG = {
+  tasksCsv: "https://docs.google.com/spreadsheets/d/e/2PACX-1vS2mZ6OYu_ukpAlgbsqtJGeS3GZjsxD337gcMod_ukx4odmPklF9PaTrP137VdQDrpVOiL8eWzfYQtI/pub?gid=960777069&single=true&output=csv",
+  gearCsv:  "https://docs.google.com/spreadsheets/d/e/2PACX-1vS2mZ6OYu_ukpAlgbsqtJGeS3GZjsxD337gcMod_ukx4odmPklF9PaTrP137VdQDrpVOiL8eWzfYQtI/pub?gid=1099580751&single=true&output=csv",
+  cardsCsv: "https://docs.google.com/spreadsheets/d/e/2PACX-1vS2mZ6OYu_ukpAlgbsqtJGeS3GZjsxD337gcMod_ukx4odmPklF9PaTrP137VdQDrpVOiL8eWzfYQtI/pub?gid=1539360516&single=true&output=csv",
+  sheetEditUrl: "https://docs.google.com/spreadsheets/d/1Mt8Tx8OdqdNb_OSu-Sivqh1L1-LEv5NXpvy974LT85g/edit?gid=960777069#gid=960777069"
+};
+/* ====================================================================================== */
+</script>
+<script src="parse.js"></script>
+<style>
+:root{color-scheme:light dark;--bg:#ffffff;--ink:#1d2521;--soft:#5b665f;--line:#e3e8e4;--pine:#2f6b4f;--pineBg:#eaf3ee;--red:#c8343c;--star:#e0a22e;--empty:#f2f4f2}
+@media (prefers-color-scheme:dark){:root{--bg:#121a16;--ink:#eef2ee;--soft:#a9b5ad;--line:#2a3530;--pine:#6fbf93;--pineBg:#1a2a22;--red:#ff7a7f;--star:#f2c060;--empty:#1e2722}}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(22px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+.top{background:var(--pineBg)}
+.hero{display:grid;gap:26px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.hero{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:center}}
+h1{font:700 clamp(32px,5vw,50px)/1.05 "Shantell Sans",cursive;letter-spacing:-.02em;margin:0 0 10px;color:var(--pine)}
+h2{font:700 26px/1.15 "Shantell Sans",cursive;margin:0 0 14px;color:var(--pine)}
+.where{color:var(--soft);margin:0 0 18px}
+.count{display:flex;gap:28px;flex-wrap:wrap}
+.big{font:700 clamp(44px,7vw,64px)/1 "Shantell Sans",cursive;color:var(--red);white-space:nowrap}
+.lbl{font-size:14px;color:var(--soft)}
+.bar{height:10px;border-radius:5px;background:var(--empty);overflow:hidden;margin:14px 0 4px}
+.bar i{display:block;height:100%;background:var(--pine);width:0;transition:width .4s}
+.wall{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px}
+.c{aspect-ratio:5/7;border-radius:3px;background:var(--empty);border:1px solid var(--line)}
+.c.p{border-color:transparent;opacity:.88}
+.c.g{outline:2px dashed var(--star);outline-offset:-2px}
+.wallfoot{margin-top:12px}
+.cards-n{font:700 22px "Shantell Sans",cursive}
+.cols{display:grid;gap:36px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:960px){.cols{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}}
+.day{margin-bottom:20px}
+.day h3{font:700 15px/1.3 "Nunito Sans",sans-serif;margin:0 0 4px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.day h3 span{color:var(--soft);font-weight:600}
+.day.today h3{color:var(--red)}
+.task{display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line)}
+.tick{width:22px;height:22px;border-radius:6px;border:2px solid var(--line);flex:none;margin-top:2px;display:grid;place-items:center;color:var(--bg);font-weight:700;font-size:14px}
+.task.done .tick{background:var(--pine);border-color:var(--pine)}
+.body{flex:1}
+.task.done .t{text-decoration:line-through;color:var(--soft)}
+.t{font-weight:600}
+.note{display:block;font-size:14px;color:var(--soft)}
+.who{font-size:13px;padding:2px 9px;border-radius:99px;background:var(--empty);white-space:nowrap;flex:none}
+.flag{color:var(--red);font-weight:700}
+.sec{font:700 14px "Nunito Sans";color:var(--soft);margin:16px 0 2px}
+.gi{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line)}
+.gi .w{display:block;font-size:14px;color:var(--soft)}
+.st{font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;white-space:nowrap;flex:none;background:var(--empty);color:var(--soft)}
+.st.own,.st.bought{background:var(--pine);color:var(--bg)}
+.st.buy{background:var(--star);color:#2a2005}
+.st.skip{text-decoration:line-through}
+.msg{padding:14px;border:1px dashed var(--line);border-radius:10px;color:var(--soft)}
+.foot{display:flex;gap:16px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--soft)}
+.btn{display:inline-block;padding:10px 16px;border-radius:10px;background:var(--pine);color:var(--bg);font-weight:700;text-decoration:none}
+.demo{background:var(--star);color:#2a2005;text-align:center;font-size:14px;font-weight:700;padding:6px 16px}
+</style>
+</head>
+<body>
+<div class="demo" id="demo" hidden>Showing sample data. Add the Sheet links in index.html to go live.</div>
+<section class="band top"><div class="wrap hero">
+  <div>
+    <h1>Nina's first pop-up</h1>
+    <p class="where">The Optimist · 1000 Brookside Dr #109, Raleigh · Wed Dec 16, 1 to 3pm</p>
+    <div class="count">
+      <div><div class="big" id="days">–</div><div class="lbl" id="daysl">days to go</div></div>
+      <div><div class="big" id="pct" style="color:var(--pine)">–</div><div class="lbl">of prep done</div></div>
+    </div>
+    <div class="bar"><i id="pbar"></i></div>
+    <div class="lbl" id="ptext">Loading…</div>
+  </div>
+  <div>
+    <div class="wall" id="wall" role="img" aria-label="Cards painted so far"></div>
+    <div class="wallfoot"><div class="cards-n" id="cn">–</div><div class="lbl" id="goal">Goal 25 to 40 · dashed squares are the goal range</div></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap cols">
+  <div><h2>To do, by day</h2><div id="tasks"><p class="msg">Loading…</p></div></div>
+  <div><h2>Gear</h2><div id="gear"><p class="msg">Loading…</p></div></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap foot">
+  <a class="btn" id="edit" hidden>Edit in Google Sheets</a>
+  <span id="updated"></span>
+</div></section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const {parseCSV,toRecords,asBool}=window.SheetCSV;
+const EVENT=new Date(2026,11,16,13,0);
+const COLS=['#c8343c','#2f6b4f','#e0a22e','#5f8fb4','#d9707a','#6a9a5b','#b5652f','#8a6fb0'];
+const live=CONFIG.tasksCsv&&CONFIG.gearCsv&&CONFIG.cardsCsv;
+const src=live?CONFIG:{tasksCsv:'sample/tasks.csv',gearCsv:'sample/gear.csv',cardsCsv:'sample/cards.csv'};
+$('demo').hidden=!!live;
+if(CONFIG.sheetEditUrl&&/^https:\/\//.test(CONFIG.sheetEditUrl)){$('edit').href=CONFIG.sheetEditUrl;$('edit').hidden=false}
+
+// Accepts 2026-12-05, 12/5/2026 or 12/5 (Sheets may export dates in the sheet's locale format)
+function toISO(s){
+  s=String(s||'').trim();let m;
+  if(m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/))return `${m[1]}-${m[2].padStart(2,'0')}-${m[3].padStart(2,'0')}`;
+  if(m=s.match(/^(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?/)){const y=m[3]?(m[3].length===2?'20'+m[3]:m[3]):'2026';return `${y}-${m[1].padStart(2,'0')}-${m[2].padStart(2,'0')}`}
+  return '';
+}
+const localISO=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+function niceDate(iso){const [y,m,d]=iso.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})}
+
+function countdown(){
+  const ms=EVENT-new Date();
+  if(ms<=0&&ms>-3*36e5){$('days').textContent='Today';$('daysl').textContent='it’s happening'}
+  else if(ms<=0){$('days').textContent='Done';$('daysl').textContent='pop-up complete'}
+  else{const d=Math.ceil(ms/864e5);$('days').textContent=d;$('daysl').textContent=d===1?'day to go':'days to go'}
+}
+
+function renderCards(kv){
+  const n=Math.max(0,parseInt(kv.painted,10)||0),lo=parseInt(kv.goal_min,10)||25,hi=Math.max(lo,parseInt(kv.goal_max,10)||40);
+  const cells=Math.max(hi,n);let h='';
+  for(let i=0;i<cells;i++){const p=i<n;h+=`<div class="c${p?' p':''}${!p&&i>=lo-1?' g':''}"${p?` style="background:${COLS[i%COLS.length]}"`:''}></div>`}
+  $('wall').innerHTML=h;
+  $('cn').textContent=`${n} card${n===1?'':'s'} painted`;
+  $('goal').textContent=`Goal ${lo} to ${hi} · dashed squares are the goal range`;
+}
+
+function renderTasks(rows){
+  // Columns E/F are blocker/done. Fall back to position in case a header cell got turned into a checkbox.
+  const col=(r,name,i)=>name in r?r[name]:Object.values(r)[i];
+  const tasks=rows.map(r=>({due:toISO(r.due),task:r.task,note:r.note,owner:r.owner,blocker:asBool(col(r,'blocker',4)),done:asBool(col(r,'done',5))})).filter(t=>t.task);
+  if(!tasks.length){$('tasks').innerHTML='<p class="msg">No tasks in the sheet yet.</p>';$('ptext').textContent='';return}
+  const done=tasks.filter(t=>t.done).length,pct=Math.round(done/tasks.length*100);
+  $('pct').textContent=pct+'%';$('pbar').style.width=pct+'%';$('ptext').textContent=`${done} of ${tasks.length} tasks done`;
+  const today=localISO(new Date()),by={};
+  tasks.forEach(t=>(by[t.due||'zzzz']=by[t.due||'zzzz']||[]).push(t));
+  $('tasks').innerHTML=Object.keys(by).sort().map(k=>{
+    const list=by[k],late=k!=='zzzz'&&k<today&&list.some(t=>!t.done);
+    const head=k==='zzzz'?'No date':esc(niceDate(k));
+    return `<div class="day${k===today?' today':''}"><h3>${head}<span>${k===today?'today':''}${late?' <b class="flag">overdue</b>':''}</span></h3>`+
+      list.map(t=>`<div class="task${t.done?' done':''}"><span class="tick" aria-hidden="true">${t.done?'✓':''}</span><div class="body"><span class="t">${t.blocker?'<span class="flag">⚑ </span>':''}${esc(t.task)}</span>${t.note?`<span class="note">${esc(t.note)}</span>`:''}</div>${t.owner?`<span class="who">${esc(t.owner)}</span>`:''}</div>`).join('')+'</div>';
+  }).join('');
+}
+
+function renderGear(rows){
+  const items=rows.filter(r=>r.item);
+  if(!items.length){$('gear').innerHTML='<p class="msg">No gear in the sheet yet.</p>';return}
+  const secs=[];const map={};
+  items.forEach(g=>{const s=g.section||'Other';if(!map[s]){map[s]=[];secs.push(s)}map[s].push(g)});
+  $('gear').innerHTML=secs.map(s=>`<div class="sec">${esc(s)}</div>`+map[s].map(g=>{
+    const st=(g.status||'need').toLowerCase().replace(/[^a-z]/g,'');
+    return `<div class="gi"><div class="body"><span class="t">${esc(g.item)}</span><span class="w">${esc(g.where)}${g.est_cost?' · '+esc(g.est_cost):''}</span></div><span class="st ${esc(st)}">${esc(st||'need')}</span></div>`}).join('')).join('');
+}
+
+async function getCSV(url){
+  const u=url+(url.includes('?')?'&':'?')+'t='+Date.now(); // skip browser cache
+  const r=await fetch(u,{cache:'no-store'});
+  if(!r.ok)throw new Error(r.status);
+  return toRecords(parseCSV(await r.text()));
+}
+
+async function load(){
+  try{
+    const [t,g,c]=await Promise.all([getCSV(src.tasksCsv),getCSV(src.gearCsv),getCSV(src.cardsCsv)]);
+    renderTasks(t);renderGear(g);
+    renderCards(Object.fromEntries(c.map(r=>[String(r.key||'').toLowerCase(),r.value])));
+    $('updated').textContent='Updated '+new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})+' · refreshes every 5 minutes';
+  }catch(e){
+    $('updated').textContent='Couldn’t load the sheet just now. It will try again in 5 minutes.';
+    if($('tasks').querySelector('.msg'))$('tasks').innerHTML='<p class="msg">Couldn’t load the checklist. Check your connection, or ask Jason to check the Sheet is still published.</p>';
+  }
+}
+countdown();load();
+setInterval(countdown,6e4);setInterval(load,5*6e4);
+}
+</script>
+</body>
+</html>
